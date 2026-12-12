@@ -1,40 +1,8 @@
 @font-face {
-  font-family: "URW Palladio L";
-  src:
-    local("URWPalladioL-Roma"),
-    url("../fonts/urw-palladio/URWPalladioL-Roma.woff2") format("woff2");
+  font-family: "Effra";
+  src: url("../fonts/effra/effra-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "URW Palladio L";
-  src:
-    local("URWPalladioL-Ital"),
-    url("../fonts/urw-palladio/URWPalladioL-Ital.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "URW Palladio L";
-  src:
-    local("URWPalladioL-Bold"),
-    url("../fonts/urw-palladio/URWPalladioL-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "URW Palladio L";
-  src:
-    local("URWPalladioL-BoldItal"),
-    url("../fonts/urw-palladio/URWPalladioL-BoldItal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -46,7 +14,7 @@
   --theme-gray: #e3e3e3;
   --theme-gray-dark: #c9c9c9;
   color-scheme: light;
-  font-family: "URW Palladio L", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: "Effra", Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
   color: #222;
