@@ -32,6 +32,7 @@ scholar:
   bibliography: papers.bib
   bibliography_template: paper_code
   bibtex_filters: [latex, smallcaps, superscript]
+  bibtex_skip_fields: [figure, figurealt, logo, icon]
   replace_strings: true
   join_strings: true
   # arXiv identifiers order preprints by submission time within each year.
