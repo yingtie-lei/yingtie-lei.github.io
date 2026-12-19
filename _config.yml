@@ -16,6 +16,10 @@ exclude:
   - LICENSE
   - README.md
   - TheOhioStateUniversity-Horiz-RGBHEX.svg
+  - assets/fonts/cormorant-garamond/
+  - assets/fonts/montserrat/
+  - assets/img/profile.png
+  - assets/img/white-background-no-earbuds.png
   - node_modules/
   - package.json
   - package-lock.json
@@ -26,13 +30,11 @@ plugins:
   - jekyll-sitemap
 
 scholar:
-  first_name: [Yingtie, Y.]
-  last_name: [Lei]
   source: ./_bibliography
   bibliography: papers.bib
   bibliography_template: paper_code
   bibtex_filters: [latex, smallcaps, superscript]
-  bibtex_skip_fields: [figure, figurealt, logo, icon]
+  bibtex_skip_fields: [abbr, code, figure, figurealt, pdf, preprint, website]
   replace_strings: true
   join_strings: true
   # arXiv identifiers order preprints by submission time within each year.

@@ -1,51 +1,22 @@
-async function copyCitation(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return;
-    } catch {
-      // Fall back for browsers that deny the Clipboard API.
-    }
-  }
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.setAttribute("readonly", "");
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  document.body.appendChild(textarea);
-  textarea.select();
-  try {
-    if (!document.execCommand("copy")) throw new Error("Copy failed");
-  } finally {
-    textarea.remove();
-  }
-}
+document.querySelectorAll(".links button[aria-controls]").forEach((toggle) => {
+  const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+  const citation = panel.querySelector("pre");
+  const status = panel.querySelector('[role="status"]');
 
-document.querySelectorAll("[data-copy-bibtex]").forEach((button) => {
-  let statusTimeout;
-  button.addEventListener("click", async () => {
-    const citation = document.getElementById(button.dataset.copyBibtex);
-    const status = button.parentElement.querySelector("[role='status']");
-    window.clearTimeout(statusTimeout);
-    button.disabled = true;
+  toggle.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
     status.textContent = "";
+  });
+
+  panel.querySelector("button").addEventListener("click", async () => {
     try {
-      await copyCitation(citation.textContent.trim());
-      status.textContent = "Copied!";
-      statusTimeout = window.setTimeout(() => {
-        status.textContent = "";
-      }, 2000);
+      await navigator.clipboard.writeText(citation.textContent.trim());
+      status.textContent = "✓";
     } catch {
-      citation.hidden = false;
-      status.textContent = "Select the citation below to copy.";
-      const range = document.createRange();
-      range.selectNodeContents(citation);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-    } finally {
-      button.disabled = false;
-      button.focus({ preventScroll: true });
+      citation.focus();
+      window.getSelection()?.selectAllChildren(citation);
+      status.textContent = "Press Ctrl+C or ⌘C to copy.";
     }
   });
 });

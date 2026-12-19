@@ -1,8 +1,8 @@
 # Yingtie Lei — Academic Homepage
 
-A minimal Jekyll site adapted from [Home-Page-Template](https://github.com/zhengchen1999/Home-Page-Template), originally based on [Jon Barron's website](https://jonbarron.info/). White background, Gill Sans, black headings, gray text, Ohio State scarlet accents, and an 800px responsive layout. Publications and preprints are visible immediately.
+This Jekyll site adapts [Hadi Sinaee’s Avicenna](https://github.com/hadisinaee/avicenna) layout. The original site used [Home-Page-Template](https://github.com/zhengchen1999/Home-Page-Template), based on [Jon Barron’s website](https://jonbarron.info/).
 
-## Development
+## Local development
 
 ```powershell
 bundle install
@@ -10,29 +10,15 @@ npm ci
 npm run dev
 ```
 
-Open <http://127.0.0.1:4000/>. To check formatting and build the site:
+Open <http://127.0.0.1:4000/>. Before pushing, run `npm run lint:prettier` and `bundle exec jekyll build`. The build writes `_site/`. GitHub Pages deploys pushes to `main` through `.github/workflows/deploy.yml`.
 
-```powershell
-npm run lint:prettier
-npm run build
-```
+## Editing the homepage
 
-The build writes `_site/`. GitHub Pages builds and deploys it through `.github/workflows/deploy.yml` when changes are pushed to `main`.
+- Update the portrait and biography in `_pages/about.md`.
+- Edit the email and social profiles in `_data/socials.yml`.
+- Add papers to `_bibliography/papers.bib`. Use `abbr` for the venue and `url` for the paper. Optional links use `pdf`, `code` and `website`.
+- Set `preprint = {true}` for preprints. They are sorted by year and arXiv identifier (`eprint`). Append an asterisk to each equal contributor’s surname in `Last*, First` format. Copied citations omit these markers and display fields.
+- Store paper images in `assets/img/papers/`. Set `figure` to the filename and `figurealt` to a short image description.
+- Edit the layouts in `_layouts/`, styles in `assets/css/home.css` and BibTeX disclosure and copying in `assets/js/citations.js`.
 
-## Content
-
-- Biography and portrait settings: `_pages/about.md`
-- Contact links: `_data/socials.yml`
-- Publications: `_bibliography/papers.bib`
-- Portrait and site images: `assets/img/`
-- Website icon: `assets/img/site-logo.svg`, cropped to the left Block O from `TheOhioStateUniversity-Horiz-RGBHEX.svg`, with PNG fallbacks for browser and Apple icons.
-- Publication figures: `assets/img/papers/`. Set `figure` to the filename and `figurealt` to a short description in the BibTeX entry. Both are excluded from copied citations.
-- Venue logos: set `logo` to a filename in `assets/img/venues/` or use `icon` for a topic icon from `_includes/icon.liquid` beside the venue text. Neither field appears in copied citations.
-- Markup: `_layouts/about.liquid` and `_layouts/paper_code.liquid`, with inline SVGs in `_includes/icon.liquid`
-- Styling: `assets/css/home.css`
-- Figure enlargement: `assets/js/figures.js`
-- BibTeX copying: `assets/js/citations.js`
-
-Add `preprint = {true}` to a bibliography entry for Preprints; omit it for Publications. Preprints sort newest first using `year` and the arXiv identifier in `eprint`. The old `/publications/` URL redirects to the homepage's publications section. The BibTeX button copies the citation and shows selectable text if clipboard access fails.
-
-Only Jekyll Scholar and Jekyll Sitemap are loaded as plugins. There is no al-folio theme, Sass customization, external font request, or JavaScript build step. The site uses Gill Sans or Gill Sans MT when installed, falling back to Calibri, Trebuchet MS, or the system sans-serif. Sources and attribution for bundled fonts are in `assets/fonts/`. The original MIT notice is retained in `LICENSE`.
+The site hosts [Inter](assets/fonts/inter/OFL.txt) and [Ubuntu Mono](assets/fonts/ubuntu-mono/UFL.txt) locally. The favicon uses the Block O from `TheOhioStateUniversity-Horiz-RGBHEX.svg`. See [LICENSE](LICENSE) for the MIT notices.

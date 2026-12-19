@@ -1,0 +1,4 @@
+Ubuntu Mono by Dalton Maag for Canonical, released under the Ubuntu Font Licence 1.0.
+Latin regular (400) from Google Fonts.
+https://fonts.gstatic.com/s/ubuntumono/v19/KFOjCneDtsqEr0keqCMhbCc6CsQ.woff2
+https://github.com/google/fonts/blob/main/ufl/ubuntumono/UFL.txt

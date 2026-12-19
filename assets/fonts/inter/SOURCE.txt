@@ -1,0 +1,4 @@
+Inter by The Inter Project Authors, released under the SIL Open Font License 1.1.
+Latin variable font from Google Fonts, used at weight 400.
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt

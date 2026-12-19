@@ -1,82 +1,50 @@
 ---
 ---
-<article class="paper-code" aria-labelledby="paper-title-{{ entry.key | escape }}">
+<article class="paper">
   {% if entry.figure %}
-    {% assign figure_url = entry.figure | prepend: '/assets/img/papers/' | relative_url %}
-    <a class="paper-figure" href="{{ figure_url | escape }}" aria-label="Enlarge figure for {{ entry.title | escape }}">
-      <img src="{{ figure_url | escape }}" alt="{{ entry.figurealt | escape }}" loading="lazy">
+    {% assign figure = entry.figure | prepend: '/assets/img/papers/' | relative_url %}
+    <a class="figure" href="{{ figure | escape }}" aria-label="View full figure for {{ entry.title | escape }}">
+      <img src="{{ figure | escape }}" alt="{{ entry.figurealt | escape }}" loading="lazy">
     </a>
   {% endif %}
-  <div class="paper-info">
-    <p class="paper-code__venue">
-      {%- if entry.eprint -%}
-        {%- assign venue = entry.abbr | default: entry.archiveprefix | default: 'arXiv' -%}
-      {%- else -%}
-        {%- assign venue = entry.abbr | default: entry.booktitle | default: entry.journal -%}
-      {%- endif -%}
-      {%- assign venue_label = venue | append: ' ' | append: entry.year | strip | escape -%}
-      <span>
-        {% if entry.logo %}
-          <img src="{{ entry.logo | prepend: '/assets/img/venues/' | relative_url }}" alt="" loading="lazy">
-        {% elsif entry.icon %}
-          {% include icon.liquid name=entry.icon %}
-        {% endif %}
-        {{ venue_label }}
-      </span>
-    </p>
-    <h3 id="paper-title-{{ entry.key | escape }}" class="paper-code__title">
-      {% if entry.html -%}
-        <a href="{{ entry.html | escape }}">{{ entry.title | escape }}</a>
-      {%- else -%}
-        {{- entry.title | escape -}}
-      {%- endif %}
+  <div>
+    <h3>
+      <span>[{{ entry.abbr | append: ' ' | append: entry.year | escape }}]</span>
+      {{ entry.title | escape }}
     </h3>
-    <p class="paper-code__authors">
+    <p class="authors">
       {%- for author in entry.author_array -%}
-        {%- assign clean_last_name = author.last | remove: '*' -%}
-        {%- if site.scholar.last_name contains clean_last_name and site.scholar.first_name contains author.first -%}
-          <strong>
-            {{- author.first | escape }}
-            {{ author.last | escape -}}
-          </strong>
+        {%- assign surname = author.last | remove: '*' -%}
+        {%- assign full_name = author.first | append: ' ' | append: author.last | escape -%}
+        {%- if author.first == site.first_name and surname == site.last_name -%}
+          <span class="author-self">{{ full_name }}</span>
         {%- else -%}
-          <span>
-            {{- author.first | escape }}
-            {{ author.last | escape -}}
-          </span>
+          <span>{{ full_name }}</span>
         {%- endif -%}
         {%- unless forloop.last %}, {% endunless -%}
       {%- endfor -%}
     </p>
-    <nav class="paper-code__links" aria-label="Links for {{ entry.title | escape }}">
-      {% assign paper_url = entry.html | default: entry.pdf %}
-      {% if paper_url %}
-        {% unless entry.html or paper_url contains '://' %}
-          {% assign paper_url = paper_url | prepend: '/assets/pdf/' | relative_url %}
-        {% endunless %}
-        <a href="{{ paper_url | escape }}">{% include icon.liquid name="paper" %} Paper</a>
-      {% endif %}
-      {% if entry.arxiv -%}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv | escape }}">{% include icon.liquid name="paper" %} arXiv</a>
-      {%- endif %}
-      {% if entry.doi -%}
-        <a href="https://doi.org/{{ entry.doi | escape }}">{% include icon.liquid name="paper" %} DOI</a>
-      {%- endif %}
+    <div class="links">
       {% if entry.code -%}
-        <a href="{{ entry.code | escape }}">{% include icon.liquid name="code" %} Code</a>
+        <a href="{{ entry.code | escape }}">code</a>
+      {%- endif %}
+      {% if entry.url contains 'arxiv.org/' -%}
+        <a href="{{ entry.url | escape }}">arxiv</a>
+      {%- else -%}
+        <a href="{{ entry.url | escape }}">paper</a>
+        {% if entry.pdf -%}
+          <a href="{{ entry.pdf | escape }}">pdf</a>
+        {%- endif %}
       {%- endif %}
       {% if entry.website -%}
-        <a href="{{ entry.website | escape }}">{% include icon.liquid name="project" %} Project</a>
+        <a href="{{ entry.website | escape }}">project</a>
       {%- endif %}
-      <button
-        type="button"
-        data-copy-bibtex="bibtex-{{ entry.key | escape }}"
-        aria-label="Copy BibTeX for {{ entry.title | escape }}"
-      >
-        {% include icon.liquid name="bibtex" %} BibTeX
-      </button>
-      <span class="paper-code__copy-status" role="status" aria-live="polite"></span>
-    </nav>
-    <pre id="bibtex-{{ entry.key | escape }}" class="paper-code__citation" hidden>{{- entry.bibtex | escape -}}</pre>
+      <button type="button" aria-expanded="false" aria-controls="bibtex-{{ entry.key | escape }}">bibtex</button>
+    </div>
+  </div>
+  <div class="citation" id="bibtex-{{ entry.key | escape }}" hidden>
+    <pre tabindex="0">{{- entry.bibtex | replace: '*,', ',' | escape -}}</pre>
+    <button type="button" aria-label="Copy BibTeX for {{ entry.title | escape }}">copy</button>
+    <span role="status"></span>
   </div>
 </article>

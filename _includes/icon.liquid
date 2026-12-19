@@ -1,8 +1,7 @@
 <svg
-  class="icon"
   viewBox="0 0 24 24"
-  width="18"
-  height="18"
+  width="24"
+  height="24"
   fill="none"
   stroke="currentColor"
   stroke-width="1.8"
@@ -11,21 +10,6 @@
   aria-hidden="true"
 >
   {% case include.name %}
-    {% when 'trail' %}
-      <path d="M8 16c-4 0-6 1-6 3s4 3 8 1M7 15c0-5 3-9 8-9 3 0 6 3 7 7-3 4-11 5-15 2Z"/>
-      <circle cx="13" cy="8" r="3" fill="white"/>
-      <path d="M18 11h.1"/>
-    {% when 'ontic' %}
-      <ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-38 12 12)"/>
-      <ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(38 12 12)"/>
-      <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
-    {% when 'basketball' %}
-      <circle cx="12" cy="12" r="10"/>
-      <path d="m5 5 14 14M5 19 19 5M2 12a10 10 0 0 1 10 10M12 2a10 10 0 0 0 10 10"/>
-    {% when 'agent' %}
-      <rect x="4" y="6" width="16" height="13" rx="4"/>
-      <path d="M12 3v3M2 11v3m20-3v3M9 11v1m6-1v1m-5 3q2 1.5 4 0"/>
-      <circle cx="12" cy="2.5" r="1"/>
     {% when 'mail' %}
       <rect x="2" y="4.5" width="20" height="15" rx="3"/>
       <path d="m3 6.5 7.8 6a2 2 0 0 0 2.4 0l7.8-6"/>
@@ -34,21 +18,5 @@
     {% when 'linkedin' %}
       <rect x="2.5" y="2.5" width="19" height="19" rx="3"/>
       <path stroke-width="2.3" d="M7.5 10.5v6.3m0-10v.1m4 9.9v-6.3m0 2.6c0-3.7 5.3-4 5.3 0v3.7"/>
-    {% when 'paper' %}
-      <g stroke-width="1.65">
-        <path d="M4 3.5A1.5 1.5 0 0 1 5.5 2H15l5 5v13.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5Z"/>
-        <path d="M15 2v4a1 1 0 0 0 1 1h4M7 10h10M7 13h10M7 16h10M7 19h6"/>
-      </g>
-    {% when 'code' %}
-      <path stroke-width="2" d="m7 6.5-5 5.5 5 5.5m10-11 5 5.5-5 5.5M13.5 4l-3 16"/>
-    {% when 'project' %}
-      <g stroke-width="1.65">
-        <path d="M4 12.5V4a1.5 1.5 0 0 1 1.5-1.5H10l2 2h6.5A1.5 1.5 0 0 1 20 6v6.5M4 7.5h16"/>
-        <path d="m4 9-2 3.5V20a1.5 1.5 0 0 0 1.5 1.5h17A1.5 1.5 0 0 0 22 20v-7.5L20 9M2 12.5h20M9 16.5h6"/>
-      </g>
-    {% when 'bibtex' %}
-      <path d="M8 3Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M16 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3M10 10v2l-1 2m6-4v2l-1 2"/>
-    {% when 'close' %}
-      <path d="m5 5 14 14M5 19 19 5"/>
   {% endcase %}
 </svg>

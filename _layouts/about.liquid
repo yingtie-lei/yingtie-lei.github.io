@@ -6,13 +6,10 @@ layout: null
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>
-      {{ site.first_name | escape }}
-      {{ site.last_name | escape }}
-      {% if page.native_name %} ({{ page.native_name | escape }}){% endif %}
-    </title>
+    {% assign name = site.first_name | append: ' ' | append: site.last_name | escape %}
+    <title>{{ name }}</title>
     <meta name="description" content="{{ site.description | strip | escape }}">
-    <meta name="author" content="{{ site.first_name | escape }} {{ site.last_name | escape }}">
+    <meta name="author" content="{{ name }}">
     {% if site.google_site_verification and site.google_site_verification != '' %}
       <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
     {% endif %}
@@ -20,106 +17,64 @@ layout: null
     <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/site-logo-favicon.png' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/img/site-logo.svg' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/site-logo.png' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <meta property="og:title" content="{{ site.first_name | escape }} {{ site.last_name | escape }}">
+    <meta property="og:title" content="{{ name }}">
     <meta property="og:description" content="{{ site.description | strip | escape }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:image" content="{{ '/assets/img/og.png' | absolute_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
-  <body class="home-page">
-    <main class="home-main">
-      <header class="academic-hero">
-        <div class="profile">
-          {% if page.profile.image %}
-            <div class="portrait">
-              <img
-                src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}"
-                width="600"
-                height="704"
-                alt="Portrait of {{ site.first_name | escape }} {{ site.last_name | escape }}"
-                fetchpriority="high"
-              >
-              <img class="portrait__logo" src="{{ '/assets/img/site-logo.svg' | relative_url }}" width="38" height="38" alt="Ohio State">
-            </div>
-          {% endif %}
-          <h1>
-            {{ site.first_name | escape }}
-            {{ site.last_name | escape }}
-            {% if page.native_name %} ({{ page.native_name | escape }}){% endif %}
-          </h1>
-          {% if page.social %}
+  <body>
+    <main>
+      <header class="intro">
+        <img
+          class="portrait"
+          src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}"
+          width="600"
+          height="704"
+          alt="Portrait of {{ name }}"
+          fetchpriority="high"
+        >
+        <div class="bio">
+          <div class="bio-heading">
+            <h1>About Me</h1>
             {% assign socials = site.data.socials %}
-            <nav class="academic-social" aria-label="Contact and profiles">
-              {% if socials.email %}
-                <a class="email" href="mailto:{{ socials.email | escape }}">
-                  {% include icon.liquid name="mail" %}
-                  {{ socials.email | escape }}
-                </a>
-              {% endif %}
-              {% if socials.scholar_userid %}
-                <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid | escape }}">
-                  {% include icon.liquid name="scholar" %}
-                  Google Scholar
-                </a>
-              {% endif %}
-              {% if socials.linkedin_username %}
-                <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | escape }}/">
-                  {% include icon.liquid name="linkedin" %}
-                  LinkedIn
-                </a>
-              {% endif %}
+            <nav class="contacts" aria-label="Contact and profiles">
+              <a href="mailto:{{ socials.email | escape }}" aria-label="Email {{ name }}" title="{{ socials.email | escape }}">
+                {% include icon.liquid name="mail" %}
+              </a>
+              <a
+                href="https://scholar.google.com/citations?user={{ socials.scholar_userid | escape }}"
+                rel="me"
+                aria-label="Google Scholar"
+                title="Google Scholar"
+              >
+                {% include icon.liquid name="scholar" %}
+              </a>
+              <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | escape }}/" rel="me" aria-label="LinkedIn" title="LinkedIn">
+                {% include icon.liquid name="linkedin" %}
+              </a>
             </nav>
-          {% endif %}
-        </div>
-
-        <section class="academic-bio" aria-labelledby="about-heading">
-          <h2 id="about-heading">About Me</h2>
+          </div>
           {{ content }}
-        </section>
+        </div>
       </header>
 
-      <section id="publications-panel" class="academic-research__panel" aria-labelledby="publications-heading">
-        <div class="section-heading">
-          <h2 id="publications-heading">Publications</h2>
-          <span>* Equal contribution</span>
-        </div>
-        {% capture publications %}{% bibliography --template paper_code --group_by none --query @*[preprint!=true] %}{% endcapture %}
-        {% if publications contains '<li' %}
-          {{ publications }}
-        {% else %}
-          <p class="academic-research__empty">No publications to display yet.</p>
-        {% endif %}
+      <section id="publications-panel">
+        <h2>Publications</h2>
+        <p class="note">* Equal contribution</p>
+        {% bibliography --query @*[preprint!=true] %}
       </section>
 
-      <section id="preprint-panel" class="academic-research__panel" aria-labelledby="preprint-heading">
-        <div class="section-heading">
-          <h2 id="preprint-heading">Preprints</h2>
-          <span>* Equal contribution</span>
-        </div>
-        {% capture preprints %}{% bibliography --template paper_code --group_by none --query @*[preprint=true] %}{% endcapture %}
-        {% if preprints contains '<li' %}
-          {{ preprints }}
-        {% else %}
-          <p class="academic-research__empty">No preprints to display yet.</p>
-        {% endif %}
+      <section id="preprint-panel">
+        <h2>Preprints</h2>
+        {% bibliography --query @*[preprint=true] %}
       </section>
-      <dialog class="figure-viewer" aria-labelledby="figure-caption">
-        <form method="dialog">
-          <button aria-label="Close figure">{% include icon.liquid name="close" %}</button>
-        </form>
-        <figure>
-          <img alt="">
-          <figcaption id="figure-caption"></figcaption>
-        </figure>
-      </dialog>
     </main>
-    <footer class="home-footer">
+    <footer>
       &copy; {{ site.time | date: '%Y' }}
-      {{ site.first_name | escape }}
-      {{ site.last_name | escape }}
+      {{ name }}
     </footer>
-    <script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/citations.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>
